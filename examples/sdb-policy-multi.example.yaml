@@ -1,0 +1,38 @@
+---
+fullName: "cdsp.cdsp_ulbplc_snap"
+csAttribute: '{Domain:"large_domain"}'
+clAttribute: '{ShardingKey:{stmt_date:1},ReplSize:4}'
+strategies:
+  - fieldName: 'stmt_date'
+    fieldType: 'DATE'
+    fieldFormat: 'yyyy-MM-dd'
+    rangeType: YEAR
+    rangeNums: 1
+    beforeOffset: 5
+    afterOffset: 2
+    attachMode: 'attach'
+---
+fullName: "cdsp.cdsp_gcpocul_snap"
+strategies:
+  - fieldName: 'stmt_date'
+    fieldType: 'DATE'
+    fieldFormat: 'yyyy-MM-dd'
+    rangeType: QUARTER
+    rangeNums: 1
+    beforeOffset: 20
+    afterOffset: 2
+    attachMode: 'detach'
+---
+fullName: "cdsp.cdsp_non_partitioned_example"
+strategies:
+  - attachMode: 'attach'
+---
+fullName: "cdsp.cdsp_int_partition_field_example"
+strategies:
+  - fieldName: 'record_id'
+    fieldType: 'INT'
+    rangeType: MONTH
+    rangeNums: 1
+    beforeOffset: 3
+    afterOffset: 2
+    attachMode: 'attach'

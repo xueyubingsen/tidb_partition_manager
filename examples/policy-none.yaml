@@ -1,0 +1,15 @@
+apiVersion: partition-manager/v1
+kind: PartitionLifecyclePolicy
+
+metadata:
+  name: test.config
+
+spec:
+  enabled: true
+
+  table:
+    schema: test
+    name: config
+
+  partition:
+    type: NONE

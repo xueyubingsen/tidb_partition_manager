@@ -1,0 +1,32 @@
+apiVersion: partition-manager/v1
+kind: PartitionLifecyclePolicy
+
+metadata:
+  name: test.events
+
+spec:
+  enabled: true
+
+  table:
+    schema: test
+    name: events
+
+  partition:
+    type: RANGE_COLUMNS
+    column: event_date
+    columnType: DATE
+    timezone: Asia/Shanghai
+    interval:
+      unit: MONTH
+      count: 1
+      weekStart: MONDAY
+
+  lifecycle:
+    manageMode: append
+    startDate: 2025-01-01
+    retainPartitions: 0
+    precreatePartitions: 2
+    offlineGraceDays: 0
+    pminDataAction: BLOCK_AND_ALERT
+    pmaxDataAction: BLOCK_AND_ALERT
+    deleteApprovalRequired: false

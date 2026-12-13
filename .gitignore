@@ -1,0 +1,10 @@
+# 构建产物
+bin/
+tidb-partition-manager-*-deploy/
+*.tar.gz
+
+# 本地配置与密钥
+.env
+*.key
+*.pem
+config.local.*

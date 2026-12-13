@@ -1,0 +1,7 @@
+[client]
+user=partition_manager
+password=请替换为实际密码
+# 使用SM4-GCM时，将上一行替换成crypto encrypt命令输出，例如：
+# password=ENC(SM4GCM:v1:这里是Base64密文)
+ssl-mode=VERIFY_IDENTITY
+# ssl-ca=/etc/tidb-partition-manager/ca.pem

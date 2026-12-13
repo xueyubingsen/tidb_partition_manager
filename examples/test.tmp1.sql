@@ -1,0 +1,9 @@
+CREATE TABLE tmp1 (
+  id INT,
+  name VARCHAR(20),
+  bdate DATE,
+  PRIMARY KEY (id,bdate)
+) ENGINE=InnoDB
+PARTITION BY RANGE COLUMNS (bdate) (
+  PARTITION pmin VALUES LESS THAN (MAXVALUE)
+);

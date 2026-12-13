@@ -1,0 +1,32 @@
+apiVersion: partition-manager/v1
+kind: PartitionLifecyclePolicy
+
+metadata:
+  name: test.tmp1
+
+spec:
+  enabled: true
+  table:
+    schema: test
+    name: tmp1
+  partition:
+    type: RANGE_COLUMNS
+    column: bdate
+    columnType: DATE
+    timezone: Asia/Shanghai
+    interval:
+      unit: WEEK
+      count: 1
+      weekStart: MONDAY
+  lifecycle:
+    manageMode: normal
+    retainPartitions: 1
+    precreatePartitions: 2
+    offlineGraceDays: 3
+    pminDataAction: BLOCK_AND_ALERT
+    pmaxDataAction: BLOCK_AND_ALERT
+    deleteApprovalRequired: false
+  archive:
+    schema: test_archive
+    tablePattern: "${table}__${partition}"
+

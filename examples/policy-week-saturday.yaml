@@ -1,0 +1,35 @@
+apiVersion: partition-manager/v1
+kind: PartitionLifecyclePolicy
+
+metadata:
+  name: cdsp.test
+
+spec:
+  enabled: true
+
+  table:
+    schema: cdsp
+    name: test
+
+  partition:
+    type: RANGE_COLUMNS
+    column: bdate
+    columnType: DATETIME(6)
+    timezone: Asia/Shanghai
+    interval:
+      unit: WEEK
+      count: 1
+      weekStart: SATURDAY
+
+  lifecycle:
+    manageMode: normal
+    retainPartitions: 1
+    precreatePartitions: 2
+    offlineGraceDays: 3
+    pminDataAction: BLOCK_AND_ALERT
+    pmaxDataAction: BLOCK_AND_ALERT
+    deleteApprovalRequired: false
+
+  archive:
+    schema: cdsp_archive
+    tablePattern: "${table}__${partition}"
